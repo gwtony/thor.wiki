@@ -14,7 +14,7 @@
 
 3. Store Structure
 
-![](https://github.com/gwtony/thor/blob/master/doc/Structure.png)
+![](https://github.com/gwtony/thor/blob/master/doc/structure.jpg)
 
 * retention policy: describes how long InfluxDB keeps data (DURATION) and how many copies of those data are stored in the cluster (REPLICATION). The (SHARD DURATION) determines the time range covered by a shard group.
 * shard group: A logical container. contains all shards with data for the same time interval covered by it. organized by time. If (SHARD DURATION) is set to 1m, then shard group contains points within one month.
