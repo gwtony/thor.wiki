@@ -18,3 +18,6 @@
 * retention policy: describes how long InfluxDB keeps data (DURATION) and how many copies of those data are stored in the cluster (REPLICATION). The (SHARD DURATION) determines the time range covered by a shard group.
 * shard group: A logical container. contains all shards with data for the same time interval covered by it. organized by time. If (SHARD DURATION) is set to 1m, then shard group contains points within one month.
 * shard: A physical container. contains the actual encoded and compressed data, is represented by a TSM file on disk.  Each shard contains a specific set of series. All points falling on a given series in a given shard group will be stored in the same shard (TSM file) on disk.
+
+4. Compare with Hbase
+![](https://github.com/gwtony/thor/blob/master/doc/draft.jpg)
