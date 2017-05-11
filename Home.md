@@ -13,7 +13,6 @@
   * fields: A key-value format, different points have its own field, indicates the concrete value of points, like "cpu_idle=0.9", "mem_free=1024k", and etc.
 
 3. Store Structure
-
 ![](https://github.com/gwtony/thor/blob/master/doc/structure.jpg)
 
 * retention policy: describes how long InfluxDB keeps data (DURATION) and how many copies of those data are stored in the cluster (REPLICATION). The (SHARD DURATION) determines the time range covered by a shard group.
