@@ -4,7 +4,7 @@
 
 /cmd: command binary
 
-/coordinator: to be decided
+/coordinator: control the clustering
 
 /influxql: influxdb sql-like dsl processing
 
@@ -20,6 +20,6 @@
 
 /wal wal file according to rp/db
 
-/meta **cluster information**
+/meta **raft cluster information**
 
-/data tsm file according to rp/db 
+/data actual shard/tsm file lives, according to rp/db 
