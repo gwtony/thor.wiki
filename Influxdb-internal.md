@@ -16,3 +16,10 @@
 
 /tsdb: tsm store engine and store structure
 
+# data structure
+
+/wal wal file according to rp/db
+
+/meta **cluster information**
+
+/data tsm file according to rp/db 
