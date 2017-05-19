@@ -8,8 +8,6 @@
 
 /influxql: influxdb sql-like dsl processing
 
-/internal: tbd
-
 /models: implement objects used for all stack, like points and rows
 
 /pkg: useful library
