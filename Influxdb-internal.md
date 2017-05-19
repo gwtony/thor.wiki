@@ -4,7 +4,7 @@
 
 /cmd: command binary
 
-/coordinator: control the clustering
+/coordinator: control the clustering pointer writer
 
 /influxql: influxdb sql-like dsl processing
 
