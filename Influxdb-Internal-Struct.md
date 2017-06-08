@@ -1,5 +1,3 @@
-# Influxd internal struct
-
 ## Influxd start
 * cmd/influxd/main.go:Run -> cmd/influxd/run/command.go:Run -> cmd/influxd/run/server.go:NewServer && cmd/influxd/run/server.go:Server.Open
 
