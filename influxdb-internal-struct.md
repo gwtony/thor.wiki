@@ -250,7 +250,7 @@ type Measurement struct {
 }
 ```
 
-* shard->engine defines how to deal data, register tsml when init
+* shard->engine defines how to deal data, register tsm1 when init
 ```
 // Engine represents a swappable storage engine for the shard.
 type Engine interface {
