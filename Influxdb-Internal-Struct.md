@@ -1,6 +1,6 @@
-## Influxd internal struct
+# Influxd internal struct
 
-### Influxd start
+## Influxd start
 * cmd/influxd/main.go:Run -> cmd/influxd/run/command.go:Run -> cmd/influxd/run/server.go:NewServer && cmd/influxd/run/server.go:Server.Open
 
 * cmd/influxd/run/server.go:Server.Open start all service
@@ -126,7 +126,7 @@
     s.QueryExecutor = influxql.NewQueryExecutor()
 }
 ```
-### Some core data struct
+## Some core data struct
 * All db read and write with points writer struct
 ```
 PointsWriter -> Store |-> DatabaseIndex |-> Measurement -> field
