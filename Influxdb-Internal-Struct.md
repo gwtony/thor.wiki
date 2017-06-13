@@ -125,6 +125,7 @@
 }
 ```
 ## Some core data struct
+### PointsWriter
 * All db read and write with points writer struct
 ```
 PointsWriter -> Store |-> DatabaseIndex |-> Measurement -> field
@@ -288,4 +289,106 @@ type Engine interface {
 var newEngineFuncs = make(map[string]NewEngineFunc)
 tsdb/engine/tsm1/engine.go:init
     tsdb.RegisterEngine("tsm1", NewEngine)
+```
+
+### MetaClient
+
+* MetaClient is in service/meta/client.go
+* MetaClient is database cache meta struct, it is persistent with snapshot
+MetaClient does not care how data store, but only manage to cache meta
+So any high level struct want to operate database needs to contain this two struct:
+```
+    MetaClient interface { ... }
+    PointsWriter interface { ... }
+```
+* MetaClient struct
+```
+// Client is used to execute commands on and read data from
+// a meta service cluster.
+type Client struct {
+    logger zap.Logger
+
+    mu        sync.RWMutex
+    closing   chan struct{}
+    changed   chan struct{}
+    cacheData *Data
+
+    // Authentication cache.
+    authCache map[string]authUser
+
+    path string
+
+    retentionAutoCreate bool
+}
+```
+```
+type Data struct {
+    Term      uint64 // associated raft term
+    Index     uint64 // associated raft index
+    ClusterID uint64
+    Databases []DatabaseInfo
+    Users     []UserInfo
+
+    // adminUserExists provides a constant time mechanism for determining
+    // if there is at least one admin user.
+    adminUserExists bool
+
+    MaxShardGroupID uint64
+    MaxShardID      uint64
+}
+```
+```
+type DatabaseInfo struct {
+    Name                   string
+    DefaultRetentionPolicy string
+    RetentionPolicies      []RetentionPolicyInfo
+    ContinuousQueries      []ContinuousQueryInfo
+}
+```
+```
+type RetentionPolicyInfo struct {
+    Name               string
+    ReplicaN           int
+    Duration           time.Duration
+    ShardGroupDuration time.Duration
+    ShardGroups        []ShardGroupInfo
+    Subscriptions      []SubscriptionInfo
+}
+```
+```
+type ShardGroupInfo struct {
+    ID          uint64
+    StartTime   time.Time
+    EndTime     time.Time
+    DeletedAt   time.Time
+    Shards      []ShardInfo
+    TruncatedAt time.Time
+}
+```
+```
+type ShardGroupInfo struct {
+    ID          uint64
+    StartTime   time.Time
+    EndTime     time.Time
+    DeletedAt   time.Time
+    Shards      []ShardInfo
+    TruncatedAt time.Time
+}
+```
+```
+type ShardInfo struct {
+    ID     uint64
+    Owners []ShardOwner
+}
+```
+type ShardOwner struct {
+    NodeID uint64
+}
+```
+* Now ContinuousQueryInfo
+```
+type ContinuousQueryInfo struct {
+    Name  string
+    Query string
+}
 ```
