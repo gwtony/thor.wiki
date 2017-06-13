@@ -294,9 +294,9 @@ tsdb/engine/tsm1/engine.go:init
 ### MetaClient
 
 * MetaClient is in service/meta/client.go
-* MetaClient is database cache meta struct, it is persistent with snapshot
+* MetaClient is database cache meta struct, it is persisted with snapshot
 MetaClient does not care how data store, but only manage to cache meta
-So any high level struct want to operate database needs to contain this two struct:
+* Any high level struct want to operate database needs to contain this two struct:
 ```
     MetaClient interface { ... }
     PointsWriter interface { ... }
@@ -380,6 +380,7 @@ type ShardInfo struct {
     ID     uint64
     Owners []ShardOwner
 }
+```
 ```
 type ShardOwner struct {
     NodeID uint64
